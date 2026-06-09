@@ -6,7 +6,7 @@
 
 A highly interactive web application built to visualize classical graph algorithms. This project demonstrates complex state management in React, focusing on algorithmic efficiency, strictly immutable state updates, and separating heavy mathematical computations from the UI rendering cycle to maintain high-framerate animations.
 
-**🔗 [View Live Deployment]([YOUR VERCEL LINK HERE])**
+**🔗 [View Live Deployment](https://pathfinding-visualizer-ochre.vercel.app)**
 
 ## 🚀 Features
 
