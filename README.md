@@ -1,16 +1,36 @@
-# React + Vite
+# 🧭 Pathfinding Visualizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
 
-Currently, two official plugins are available:
+A highly interactive web application built to visualize classical graph algorithms. This project demonstrates complex state management in React, focusing on algorithmic efficiency, strictly immutable state updates, and separating heavy mathematical computations from the UI rendering cycle to maintain high-framerate animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**🔗 [View Live Deployment]([YOUR VERCEL LINK HERE])**
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **4 Graph Algorithms:** * **Dijkstra's Algorithm:** The father of pathfinding algorithms; guarantees the shortest path.
+  * **A* Search:** Uses heuristics to guarantee the shortest path much faster than Dijkstra's.
+  * **Breadth-First Search (BFS):** Unweighted algorithm; guarantees the shortest path.
+  * **Depth-First Search (DFS):** Unweighted algorithm; does *not* guarantee the shortest path (used for maze traversal).
+* **Interactive Grid:** Users can draw impenetrable walls, and drag-and-drop the Start and Finish nodes in real-time.
+* **Live Analytics Engine:** Tracks exact nodes explored, shortest path step-count, and raw mathematical compute time (in milliseconds).
+* **Dynamic Speed Controls:** Adjust animation tick rates without interrupting the underlying React state.
+* **Custom Theming:** Full Light/Dark mode toggle built with Tailwind CSS.
 
-## Expanding the ESLint configuration
+## 🧠 Technical Architecture
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This application was engineered to handle thousands of DOM updates per second without crashing the browser. 
+* **Immutable State:** Handled the "Ghost Node" race condition during rapid mouse-dragging by utilizing functional state updates and deep array cloning to prevent stale closures.
+* **Animation Engine:** Bypassed standard React state for the actual grid animations. Instead of triggering a full component re-render for every single node visit (which would cause massive lag), the app utilizes a `useRef` tracked array of `setTimeout` IDs and raw DOM class manipulation to ensure perfectly smooth, 60fps animations.
+
+## 💻 Local Setup
+
+To run this project locally:
+
+```bash
+git clone [https://github.com/rniszn/pathfinding-visualizer.git](https://github.com/rniszn/pathfinding-visualizer.git)
+cd pathfinding-visualizer
+npm install
+npm run dev
