@@ -270,6 +270,11 @@ export default function Pathfinder() {
       <h1 className={`text-3xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r ${isDarkMode ? 'from-blue-400 to-cyan-400' : 'from-blue-600 to-cyan-600'}`}>
         Pathfinding Visualizer
       </h1>
+
+      {/* MOBILE DISCLAIMER - Only visible on small screens */}
+      <div className={`md:hidden w-11/12 max-w-sm mx-auto mb-6 px-4 py-3 rounded-xl border text-sm font-medium text-center shadow-sm ${isDarkMode ? 'bg-slate-800 border-slate-700 text-amber-400' : 'bg-amber-50 border-amber-200 text-amber-700'}`}>
+        📱 <strong>Note:</strong> This engineering tool is heavily optimized for desktop mouse interactions. Mobile dragging may be limited.
+      </div>
       
       <div className="flex flex-wrap justify-center gap-4 mb-4">
         <select 
